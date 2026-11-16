@@ -2,6 +2,10 @@
 
 All-in-one mod for Azisaba
 
+## paper-moduleってなんやねん
+
+ブロックを追加できるようにしようとした残骸コード
+
 ## メイン機能
 
 - 画像URLのゲーム内表示
