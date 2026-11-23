@@ -2,13 +2,11 @@ package net.azisaba.azisabamod.paper.mixin.network.protocol.game;
 
 import io.papermc.paper.antixray.ChunkPacketInfo;
 import net.azisaba.azisabamod.paper.AzisabaBlocks;
-import net.azisaba.azisabamod.paper.AzisabaModIntegration;
 import net.azisaba.azisabamod.paper.ClientContext;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData;
-import net.minecraft.util.BitStorage;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -20,9 +18,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import java.util.Set;
-import java.util.TreeSet;
 
 @Mixin(ClientboundLevelChunkPacketData.class)
 public class MixinClientboundLevelChunkPacketData {

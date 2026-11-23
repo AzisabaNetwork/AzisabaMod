@@ -1,5 +1,6 @@
 package net.azisaba.azisabamod.paper.mixin.network;
 
+import com.llamalad7.mixinextras.sugar.Local;
 import net.azisaba.azisabamod.paper.AzisabaModIntegration;
 import net.azisaba.azisabamod.paper.ClientContext;
 import net.minecraft.network.protocol.Packet;
@@ -13,7 +14,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
 @Mixin(PlayerChunkSender.class)
 public class MixinPlayerChunkSender {
@@ -22,10 +22,8 @@ public class MixinPlayerChunkSender {
         // cancel
     }
 
-    @Inject(method = "sendChunk",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;send(Lnet/minecraft/network/protocol/Packet;)V"),
-            locals = LocalCapture.CAPTURE_FAILHARD)
-    private static void sendChunk(ServerGamePacketListenerImpl packetListener, ServerLevel level, LevelChunk chunk, CallbackInfo ci, boolean shouldModify) {
+    @Inject(method = "sendChunk", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;send(Lnet/minecraft/network/protocol/Packet;)V"))
+    private static void sendChunk(ServerGamePacketListenerImpl packetListener, ServerLevel level, LevelChunk chunk, CallbackInfo ci, @Local(name = "shouldModify") boolean shouldModify) {
         ClientContext.setModded(AzisabaModIntegration.isModded(packetListener.getOwner().id()));
         try {
             packetListener.send(new ClientboundLevelChunkWithLightPacket(chunk, level.getLightEngine(), null, null, shouldModify));

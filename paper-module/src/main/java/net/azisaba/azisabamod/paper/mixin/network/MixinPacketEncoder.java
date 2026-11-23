@@ -4,6 +4,7 @@ import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandlerContext;
 import net.azisaba.azisabamod.paper.AzisabaModIntegration;
 import net.azisaba.azisabamod.paper.mixin.network.protocol.game.MixinClientboundBlockUpdatePacketAccessor;
+import net.azisaba.azisabamod.paper.mixin.network.protocol.game.MixinClientboundSectionBlocksUpdatePacketAccessor;
 import net.minecraft.network.Connection;
 import net.minecraft.network.PacketEncoder;
 import net.minecraft.network.protocol.Packet;
@@ -11,6 +12,7 @@ import net.minecraft.network.protocol.game.*;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.network.ServerCommonPacketListenerImpl;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -51,6 +53,11 @@ public class MixinPacketEncoder {
             } else if (packet instanceof ClientboundBlockUpdatePacket blockUpdatePacket) {
                 if (AzisabaModIntegration.isCustomBlock(blockUpdatePacket.getBlockState())) {
                     ((MixinClientboundBlockUpdatePacketAccessor) blockUpdatePacket).setBlockState(AzisabaModIntegration.getFallbackBlockState(blockUpdatePacket.getBlockState()));
+                }
+            } else if (packet instanceof ClientboundSectionBlocksUpdatePacket sectionBlocksUpdatePacket) {
+                BlockState[] states = ((MixinClientboundSectionBlocksUpdatePacketAccessor) sectionBlocksUpdatePacket).getStates();
+                for (int i = 0; i < states.length; i++) {
+                    states[i] = AzisabaModIntegration.getFallbackBlockState(states[i]);
                 }
             }
         } catch (Exception e) {

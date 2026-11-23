@@ -3,13 +3,19 @@
   "package": "net.azisaba.azisabamod.paper.mixin",
   "minVersion": "0.8.7",
   "compatibilityLevel": "JAVA_21",
+  "mixinextras": {
+    "minVersion": "0.5.5"
+  },
   "mixins": [
     "MixinBuiltInRegistries",
     "network.MixinConnection",
     "network.MixinPacketEncoder",
     "network.MixinPlayerChunkSender",
+    "network.MixinServerGamePacketListenerImpl",
     "network.protocol.game.MixinClientboundBlockUpdatePacketAccessor",
     "network.protocol.game.MixinClientboundLevelChunkPacketData",
+    "network.protocol.game.MixinClientboundSectionBlocksUpdatePacketAccessor",
+    "network.protocol.game.MixinServerboundSetCreativeModeSlotPacket",
     "paper.MixinFeatureHooks",
     "server.network.MixinServerConfigurationPacketListenerImpl",
     "world.item.ItemStackAccessor"
