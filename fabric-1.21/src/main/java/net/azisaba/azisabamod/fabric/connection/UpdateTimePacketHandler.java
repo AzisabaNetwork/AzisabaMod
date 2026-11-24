@@ -5,7 +5,9 @@ import com.google.gson.JsonPrimitive;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 import net.azisaba.azisabamod.fabric.Mod;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
+import net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTimePacket;
 import org.jetbrains.annotations.NotNull;
 
@@ -26,6 +28,9 @@ public class UpdateTimePacketHandler extends ChannelInboundHandlerAdapter {
     public void channelRead(@NotNull ChannelHandlerContext ctx, @NotNull Object msg) throws Exception {
         if (msg instanceof ClientboundSetTimePacket) {
             times.add(System.currentTimeMillis());
+        }
+        if (msg instanceof ClientboundSetActionBarTextPacket(Component text)) {
+            // TODO: insert code here
         }
         if (msg instanceof ClientboundPlayerInfoUpdatePacket packet) {
             if (packet.actions().contains(ClientboundPlayerInfoUpdatePacket.Action.ADD_PLAYER)) {

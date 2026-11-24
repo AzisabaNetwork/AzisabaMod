@@ -1,8 +1,11 @@
 package net.azisaba.azisabamod.fabric.util;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentContents;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.contents.PlainTextContents;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class ComponentUtil {
     public static @NotNull MutableComponent stacktraceComponent(Throwable t) {
@@ -28,5 +31,14 @@ public class ComponentUtil {
             component.append(stacktraceComponent(t.getCause()));
         }
         return component;
+    }
+
+    public static @Nullable  String tryCollapseToString(Component component) {
+        if (component.getContents() instanceof PlainTextContents plainTextContents) {
+            if (component.getSiblings().isEmpty() && component.getStyle().isEmpty()) {
+                return plainTextContents.text();
+            }
+        }
+        return null;
     }
 }

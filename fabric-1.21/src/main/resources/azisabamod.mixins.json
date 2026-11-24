@@ -4,7 +4,9 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "commands.argument.item.MixinItemInputAccessor",
+    "gui.MixinGui",
     "gui.MixinGuiGraphics",
+    "gui.MixinPreparedTextBuilder",
     "gui.components.MixinChatComponent",
     "gui.components.MixinPlayerListHud",
     "gui.renderer.MixinLightTexture",
